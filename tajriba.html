@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Faty ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-pink: #ff85a1;
+            --accent-pink: #ff477e;
+            --text-color: #4a4a4a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--soft-pink);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .hearts-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart-float {
+            position: absolute;
+            color: var(--deep-pink);
+            opacity: 0.6;
+            animation: float Upwards 6s linear infinite;
+        }
+
+        @keyframes floatUpwards {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- INITIAL SCREEN --- */
+        #ask-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .question-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--accent-pink);
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: var(--accent-pink);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3);
+        }
+
+        #no-btn {
+            background-color: white;
+            color: #888;
+            padding: 10px 20px;
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            display: none;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header { margin-bottom: 100px; }
+        .header h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--accent-pink); }
+        .header p { font-size: 1.2rem; margin-top: 10px; font-weight: 300; }
+
+        /* --- POLAROIDS --- */
+        .polaroid {
+            background: white;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 200px;
+            position: absolute;
+            z-index: 10;
+        }
+        .polaroid img { width: 100%; height: 180px; object-fit: cover; background: #eee; }
+        .p1 { top: 150px; right: -50px; transform: rotate(10deg); }
+        .p2 { top: 600px; left: -50px; transform: rotate(-8deg); }
+        .p3 { top: 1200px; right: -30px; transform: rotate(5deg); }
+
+        /* --- REASONS SECTION --- */
+        .reasons-container {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            margin-bottom: 50px;
+        }
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            margin-top: 30px;
+        }
+        .reason-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            border-left: 4px solid var(--deep-pink);
+        }
+
+        /* --- LETTER SECTION --- */
+        .letter-btn {
+            background: white;
+            border: 2px solid var(--accent-pink);
+            color: var(--accent-pink);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            margin: 50px 0;
+        }
+        .letter-btn:hover { background: var(--accent-pink); color: white; }
+
+        #letter-content {
+            display: none;
+            background: #fff;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+            margin-bottom: 100px;
+        }
+        .letter-content p { margin-bottom: 15px; }
+        .signature { font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 30px; color: var(--accent-pink); }
+
+        @media (max-width: 600px) {
+            .polaroid { display: none; } /* Hide on small mobile to keep it clean */
+            .reasons-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <div id="ask-screen">
+        <h1 class="question-text" id="main-question">Faty, will you be my Valentine? ❤️</h1>
+        <div class="btn-group">
+            <button id="yes-btn" onclick="showMain()">YES 💖</button>
+            <button id="no-btn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+
+        <section class="header">
+            <h1>Happy Valentine’s Day Faty 💗</h1>
+            <p>From Youssef — the luckiest guy to have you.</p>
+        </section>
+
+        <section class="reasons-container">
+            <h2 style="color: var(--accent-pink); font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Reasons I Love You</h2>
+            <div class="reasons-grid" id="reasons-list">
+                </div>
+        </section>
+
+        <button class="letter-btn" onclick="openLetter()">Open My Heart 💌</button>
+
+        <div id="letter-content">
+            <p>My dearest Faty,</p>
+            <p>Sitting down to write this, I realize that words will always fall a little short of how I actually feel. But I want to try, because you deserve to know exactly how much you mean to me.</p>
+            <p>Before you, life was just a series of days. Now, every day feels like it has a purpose. You are my safe harbor, Faty. When the world gets loud or stressful, just talking to you makes everything go quiet. You have this way of making me feel completely seen and understood, and I’ve never felt more "me" than when I'm with you.</p>
+            <p>I’m so incredibly proud to call you mine. I love your kindness, the way you treat me with so much grace, and the fact that you never give up on us. You’ve changed my life in the best possible way, and I promise to spend my days making sure you feel just as loved, wanted, and protected as you make me feel.</p>
+            <p>I dream about our future constantly—the small moments, the big milestones, and everything in between. Thank you for being my person, my best friend, and my Valentine.</p>
+            <div class="signature">Forever yours,<br>Youssef ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Floating Hearts Logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-float');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.getElementById('hearts-bg').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // 2. Button Logic
+        let noCount = 0;
+        const phrases = ["Are you sure? 🥺", "Think again... 🍒", "Really? 💔", "You're breaking my heart!", "Faty please! ❤️"];
+        
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const question = document.getElementById('main-question');
+
+            // Make Yes bigger
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.4) + 'px';
+            yesBtn.style.padding = (currentSize * 0.8) + 'px ' + (currentSize * 1.5) + 'px';
+
+            // Change question
+            question.innerText = phrases[Math.min(noCount - 1, phrases.length - 1)];
+
+            // Make No smaller or disappear
+            if (noCount > 5) {
+                noBtn.style.display = 'none';
+            } else {
+                noBtn.style.transform = `scale(${1 - noCount * 0.15})`;
+            }
+        }
+
+        function showMain() {
+            document.getElementById('ask-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // 3. Reasons Logic
+        const reasons = [
+            "You’re kind beyond words", "You treat me so good", "You love me for who I am", 
+            "You never give up on me", "You make me feel wanted", "You make sure I’m happy",
+            "You’re the most perfect partner I’ve ever had", "Your smile lights up my whole world",
+            "You're my biggest supporter", "The way you look at me", "How safe I feel in your arms",
+            "Your laugh is my favorite sound", "You handle my moods with so much patience",
+            "You make even the boring days exciting", "The way you care about the little things",
+            "You're beautiful inside and out", "You believe in me when I don't believe in myself",
+            "Our deep conversations late at night", "How you know exactly how to cheer me up",
+            "You're the first person I want to tell everything to", "The way you're so unapologetically you",
+            "How you make me want to be a better man", "Your soft heart", "You're my favorite person to do nothing with",
+            "The way you say my name", "You're my home", "The way you hold my hand", 
+            "Because you're Faty, and that's enough."
+        ];
+
+        const list = document.getElementById('reasons-list');
+        reasons.forEach(text => {
+            const item = document.createElement('div');
+            item.className = 'reason-item';
+            item.innerText = "💖 " + text;
+            list.appendChild(item);
+        });
+
+        // 4. Letter reveal
+        function openLetter() {
+            const content = document.getElementById('letter-content');
+            content.style.display = 'block';
+            content.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
